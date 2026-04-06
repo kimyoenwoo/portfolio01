@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>알림사항 상세 - 스마트교육 자산관리 솔루션</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/board.css">
+  <link rel="stylesheet" href="../assets/css/modal.css">
+  <link href="../assets/plugins/tabulator-master/dist/css/tabulator.min.css" rel="stylesheet">
+  <link href="../assets/plugins/tabulator-master/dist/css/tabulator_bootstrap4.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/contents.css">
+</head>
+<body data-docs-depth="1" data-assets-prefix="../">
+<header class="main-header desktop-header">
+  <div class="main-header-logo">
+    <a href="../index.html"><img src="../assets/images/se_logo.png" alt="서울특별시교육청 로고"></a>
+  </div>
+  <nav class="main-header-nav">
+    <ul>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/solution', false)">쉬운해결</a></li>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('asReservation', true)">AS예약</a></li>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/notice', false)">알림사항</a></li>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/serviceCenter', false)">서비스센터 위치</a></li>
+    </ul>
+  </nav>
+  <div class="main-header-login">
+    <button type="button" class="main-header-login-btn">로그인</button>
+  </div>
+  <button type="button" class="main-header-menu-btn" aria-label="메뉴 열기"></button>
+</header>
+<header class="mobile-header">
+  <div class="mobile-header-top">
+    <div class="mobile-header-logo">
+      <a href="../index.html"><img src="../assets/images/se_logo.png" alt="서울특별시교육청 로고"></a>
+    </div>
+    <button type="button" class="mobile-menu-toggle" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/solution', false)">쉬운해결 <i class="bi bi-chevron-right"></i></a></li>
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('asReservation', true)">AS예약 <i class="bi bi-chevron-right"></i></a></li>
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/notice', false)">알림사항 <i class="bi bi-chevron-right"></i></a></li>
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/serviceCenter', false)">서비스센터 위치 <i class="bi bi-chevron-right"></i></a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <button type="button" class="mobile-login-btn">로그인</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="mainVisual">
+    <h1>알림사항</h1>
+    <p>중요한 공지사항과 업데이트 소식을 확인하세요</p>
+  </div>
+  <div class="contents">
+    <div class="path-navigation">
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="notice.html">알림사항</a></li>
+        <li class="current">알림사항 상세보기</li>
+      </ul>
+    </div>
+    <div class="board-container">
+      <div class="board-view">
+        <div class="board-header">
+          <h3 class="board-title" id="docsNoticeTitle">2024년 자산관리 솔루션 시스템 점검 안내</h3>
+          <div class="board-info">
+            <span class="writer" id="docsNoticeWriter">작성자: 관리자</span>
+            <span class="date" id="docsNoticeDate">작성일: 2024-02-20</span>
+            <span class="views" id="docsNoticeViews">조회수: 128</span>
+          </div>
+        </div>
+        <div class="board-content" id="docsNoticeBody">
+          <p>안녕하세요. 스마트교육 자산관리 솔루션 운영팀입니다.</p>
+          <p>서비스 안정성 향상을 위한 시스템 점검이 예정되어 안내드립니다. 점검 시간 동안 일시적으로 서비스 이용이 제한될 수 있습니다.</p>
+          <p>자세한 일정은 추후 공지사항을 통해 안내드리겠습니다.</p>
+        </div>
+        <div class="file-upload-container form-group">
+          <label>첨부파일</label>
+          <div class="file-list-area">
+            <div class="no-files" id="noFiles">
+              <span class="no-files-message"><i class="bi bi-paperclip"></i> 첨부된 파일이 없습니다.</span>
+            </div>
+          </div>
+        </div>
+        <div class="board-buttons">
+          <button type="button" class="list-btn" onclick="clickSectionMnu('/notice', false, false)">목록</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="../assets/images/logo_tgs.png" alt="TGService">
+      </div>
+      <div class="footer-links">
+        <a href="#" class="auth-link" id="terms1">이용약관</a>
+        <span>|</span>
+        <a href="#" class="auth-link" id="terms2">개인정보처리방침</a>
+        <span>|</span>
+        <a href="#">스마트단말 고객지원센터</a>
+      </div>
+    </div>
+    <div class="footer-copyright">Copyright©2025 TGS corp. All Rights Reserved.</div>
+    <div class="footer-bottom-logo">
+      <img src="../assets/images/logo_tgs.png" alt="TGService">
+    </div>
+  </div>
+</footer>
+
+<div class="modal fade" id="TermsModal" tabindex="-1" aria-labelledby="TermsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title" id="TermsModalLabel">이용약관 (필수)</h5>
+          </div>
+          <div class="modal-body-contents"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">동의</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="PrivateModal" tabindex="-1" aria-labelledby="PrivateModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title" id="PrivateModalLabel">개인정보 수집 이용 (필수)</h5>
+          </div>
+          <div class="modal-body-contents"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">동의</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/plugins/jquery-1.11.1/js/jquery/jquery-1.11.1.min.js"></script>
+<script src="../assets/plugins/jquery-ui-1.10.3/jquery-ui/js/jquery-ui-1.10.3.custom.min.js"></script>
+<script src="../assets/js/header.js"></script>
+<script src="../assets/js/footer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/modal.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/docs-api-stub.js"></script>
+<script src="../assets/js/docs-static.js"></script>
+<script src="../assets/js/docs-auth-mock.js"></script>
+<script src="../assets/js/docs-load-partials.js"></script>
+<script>
+(function () {
+  function applyNoticeDetail() {
+    var params = new URLSearchParams(window.location.search);
+    var seq = String(params.get("notcSeq") || params.get("id") || "1");
+    var map = window.DOCS_NOTICE_DETAIL;
+    if (!map || !map[seq]) return;
+    var d = map[seq];
+    var t = document.getElementById("docsNoticeTitle");
+    if (t) t.textContent = d.title;
+    var w = document.getElementById("docsNoticeWriter");
+    if (w) w.textContent = "작성자: " + d.writer;
+    var dt = document.getElementById("docsNoticeDate");
+    if (dt) dt.textContent = "작성일: " + d.date;
+    var v = document.getElementById("docsNoticeViews");
+    if (v) v.textContent = "조회수: " + (d.views || "0");
+    var body = document.getElementById("docsNoticeBody");
+    if (body && d.bodyHtml) body.innerHTML = d.bodyHtml;
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyNoticeDetail);
+  } else {
+    applyNoticeDetail();
+  }
+})();
+</script>
+</body>
+</html>

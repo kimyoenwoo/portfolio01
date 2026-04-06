@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>쉬운해결 작성 - 스마트교육 자산관리 솔루션</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/board.css">
+  <link rel="stylesheet" href="../assets/css/modal.css">
+  <link href="../assets/plugins/tabulator-master/dist/css/tabulator.min.css" rel="stylesheet">
+  <link href="../assets/plugins/tabulator-master/dist/css/tabulator_bootstrap4.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/contents.css">
+</head>
+<body data-docs-depth="1" data-assets-prefix="../">
+<header class="main-header desktop-header">
+  <div class="main-header-logo">
+    <a href="../index.html"><img src="../assets/images/se_logo.png" alt="서울특별시교육청 로고"></a>
+  </div>
+  <nav class="main-header-nav">
+    <ul>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/solution', false)">쉬운해결</a></li>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('asReservation', true)">AS예약</a></li>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/notice', false)">알림사항</a></li>
+      <li class="has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/serviceCenter', false)">서비스센터 위치</a></li>
+    </ul>
+  </nav>
+  <div class="main-header-login">
+    <button type="button" class="main-header-login-btn">로그인</button>
+  </div>
+  <button type="button" class="main-header-menu-btn" aria-label="메뉴 열기"></button>
+</header>
+<header class="mobile-header">
+  <div class="mobile-header-top">
+    <div class="mobile-header-logo">
+      <a href="../index.html"><img src="../assets/images/se_logo.png" alt="서울특별시교육청 로고"></a>
+    </div>
+    <button type="button" class="mobile-menu-toggle" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/solution', false)">쉬운해결 <i class="bi bi-chevron-right"></i></a></li>
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('asReservation', true)">AS예약 <i class="bi bi-chevron-right"></i></a></li>
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/notice', false)">알림사항 <i class="bi bi-chevron-right"></i></a></li>
+      <li class="mobile-has-submenu"><a href="javascript:void(0)" onclick="clickSectionMnu('/serviceCenter', false)">서비스센터 위치 <i class="bi bi-chevron-right"></i></a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <button type="button" class="mobile-login-btn">로그인</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="mainVisual">
+    <h1>쉬운해결</h1>
+    <p>중요한 공지사항과 업데이트 소식을 확인하세요</p>
+  </div>
+  <div class="contents">
+    <div class="path-navigation">
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="javascript:void(0)" onclick="clickSectionMnu('/solution', false, false)">쉬운해결</a></li>
+        <li class="current">쉬운해결 작성</li>
+      </ul>
+    </div>
+    <div class="board-container">
+      <div class="board-write">
+        <form id="solutionForm" action="#" onsubmit="return false;">
+          <input type="hidden" id="solutionId" value="">
+          <input type="hidden" id="isEditMode" value="false">
+          <div class="writer-header">
+            <div class="form-group">
+              <label for="title">제목</label>
+              <input type="text" id="title" name="title" required placeholder="제목을 입력하세요">
+            </div>
+            <div class="form-group boardInfo">
+              <div class="form-group">
+                <label for="category">카테고리</label>
+                <select id="category" name="category" class="category-select" required>
+                  <option value="" selected>카테고리를 선택하세요</option>
+                  <option value="hardware">하드웨어</option>
+                  <option value="software">소프트웨어</option>
+                  <option value="network">네트워크</option>
+                </select>
+              </div>
+              <div class="form-group userInfo">
+                <div class="form-group">
+                  <label for="writer">작성자</label>
+                  <input type="text" id="writer" name="writer" value="관리자" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="password">비밀번호</label>
+                  <input type="password" id="password" name="password" required placeholder="비밀번호를 입력하세요">
+                  <p class="password-hint">* 수정/삭제 시 필요합니다</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group content-group">
+            <label for="content">내용</label>
+            <textarea id="content" name="content" required placeholder="내용을 입력하세요"></textarea>
+          </div>
+          <div class="file-upload-container form-group">
+            <label for="fileInput">파일 첨부</label>
+            <div class="file-upload-area" id="fileUploadArea">
+              <div class="file-upload-icon">📎</div>
+              <div class="file-upload-text">파일을 선택하거나 드래그하세요</div>
+              <div class="file-upload-hint">최대 10MB, 이미지/문서 파일 지원</div>
+            </div>
+            <div class="file-list-area">
+              <input type="file" id="fileInput" name="files" class="file-input" multiple>
+              <div class="file-list" id="fileList"></div>
+            </div>
+          </div>
+          <div class="board-buttons">
+            <button type="button" class="list-btn" onclick="clickSectionMnu('/solution', false, false)">목록</button>
+            <div class="submit-buttons">
+              <button type="button" class="cancel-btn" onclick="clickSectionMnu('/solution', false, false)">취소</button>
+              <button type="submit" class="submit-btn">등록</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="../assets/images/logo_tgs.png" alt="TGService">
+      </div>
+      <div class="footer-links">
+        <a href="#" class="auth-link" id="terms1">이용약관</a>
+        <span>|</span>
+        <a href="#" class="auth-link" id="terms2">개인정보처리방침</a>
+        <span>|</span>
+        <a href="#">스마트단말 고객지원센터</a>
+      </div>
+    </div>
+    <div class="footer-copyright">Copyright©2025 TGS corp. All Rights Reserved.</div>
+    <div class="footer-bottom-logo">
+      <img src="../assets/images/logo_tgs.png" alt="TGService">
+    </div>
+  </div>
+</footer>
+
+<div class="modal fade" id="TermsModal" tabindex="-1" aria-labelledby="TermsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title" id="TermsModalLabel">이용약관 (필수)</h5>
+          </div>
+          <div class="modal-body-contents"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">동의</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="PrivateModal" tabindex="-1" aria-labelledby="PrivateModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title" id="PrivateModalLabel">개인정보 수집 이용 (필수)</h5>
+          </div>
+          <div class="modal-body-contents"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">동의</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/plugins/jquery-1.11.1/js/jquery/jquery-1.11.1.min.js"></script>
+<script src="../assets/plugins/jquery-ui-1.10.3/jquery-ui/js/jquery-ui-1.10.3.custom.min.js"></script>
+<script src="../assets/js/header.js"></script>
+<script src="../assets/js/footer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/modal.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/docs-api-stub.js"></script>
+<script src="../assets/js/docs-static.js"></script>
+<script src="../assets/js/docs-auth-mock.js"></script>
+<script src="../assets/js/docs-load-partials.js"></script>
+</body>
+</html>

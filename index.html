@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>스마트교육 자산관리 솔루션</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/board.css">
+  <link rel="stylesheet" href="assets/css/modal.css">
+  <link href="assets/plugins/tabulator-master/dist/css/tabulator.min.css" rel="stylesheet">
+  <link href="assets/plugins/tabulator-master/dist/css/tabulator_bootstrap4.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    @media (max-width: 700px) {
+      .board-table th.views, .board-table td.views, .board-table th.writer, .board-table td.writer {
+        display: none !important;
+      }
+    }
+  </style>
+  <script src="assets/plugins/jquery-1.11.1/js/jquery/jquery-1.11.1.min.js"></script>
+  <script src="assets/plugins/jquery-ui-1.10.3/jquery-ui/js/jquery-ui-1.10.3.custom.min.js"></script>
+  <script src="assets/plugins/tabulator-master/dist/js/tabulator.min.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/modal.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/docs-api-stub.js"></script>
+  <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+</head>
+<body data-docs-depth="0" data-assets-prefix="">
+<!-- 데스크톱 헤더 -->
+<header class="main-header desktop-header">
+  <div class="main-header-logo">
+    <a href="index.html"><img src="assets/images/se_logo.png" alt="서울특별시교육청 로고"></a>
+  </div>
+  <nav class="main-header-nav">
+    <ul>
+      <li class="has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('/solution', false)">쉬운해결</a>
+      </li>
+      <li class="has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('asReservation', true)">AS예약</a>
+      </li>
+      <li class="has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('/notice', false)">알림사항</a>
+      </li>
+      <li class="has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('/serviceCenter', false)">서비스센터 위치</a>
+      </li>
+    </ul>
+  </nav>
+  <div class="main-header-login">
+    <button type="button" class="main-header-login-btn">로그인</button>
+  </div>
+  <button type="button" class="main-header-menu-btn" aria-label="메뉴 열기"></button>
+</header>
+
+<header class="mobile-header">
+  <div class="mobile-header-top">
+    <div class="mobile-header-logo">
+      <a href="index.html"><img src="assets/images/se_logo.png" alt="서울특별시교육청 로고"></a>
+    </div>
+    <button type="button" class="mobile-menu-toggle" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li class="mobile-has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('/solution', false)">쉬운해결 <i class="bi bi-chevron-right"></i></a>
+      </li>
+      <li class="mobile-has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('asReservation', true)">AS예약 <i class="bi bi-chevron-right"></i></a>
+      </li>
+      <li class="mobile-has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('/notice', false)">알림사항 <i class="bi bi-chevron-right"></i></a>
+      </li>
+      <li class="mobile-has-submenu">
+        <a href="javascript:void(0)" onclick="clickSectionMnu('/serviceCenter', false)">서비스센터 위치 <i class="bi bi-chevron-right"></i></a>
+      </li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <button type="button" class="mobile-login-btn">로그인</button>
+    </div>
+  </nav>
+</header>
+
+<div class="modal fade" id="schoolSearchModal" tabindex="-1" aria-labelledby="schoolSearchModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title parents-title" id="schoolSearchModalLabel">학교검색</h5>
+          </div>
+          <div class="modal-body-contents">
+            <div class="school-search-bar form-group">
+              <input type="text" class="form-control" id="schoolNameInput" placeholder="학교명을 검색해주세요." required>
+              <button type="button" class="btn btn-dark" id="searchSchoolBtn">학교 검색</button>
+            </div>
+            <div id="schoolGrid"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+        <button type="button" class="btn btn-primary" id="openConfirmModalBtn">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="mypageConfirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title"></h5>
+            <p id="modal-cont">위 정보를 적용하시겠습니까?</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+        <button type="button" class="btn btn-primary" id="SubmitBtn" data-action="applySchool">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="mypageModal" tabindex="-1" aria-labelledby="mypageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title" style="color:#000;">
+            <h5 class="modal-title parents-title" id="mypageModalLabel">마이페이지</h5>
+            <p>내 정보와 보유기기 제품 정보를 확인하실 수 있습니다.</p>
+          </div>
+          <div class="modal-body-contents">
+            <div class="container">
+              <ul class="tabs">
+                <li class="tab-item on" data-tab="tab-info"><a href="#none">내 정보</a></li>
+                <li class="tab-item" data-tab="tab-device"><a href="#none" id="myProdTab">보유기기 제품 정보</a></li>
+              </ul>
+              <div id="tab-info" class="tab-content on">
+                <form id="mypageForm" class="information-box" onsubmit="return false;">
+                  <input type="hidden" id="prodSeqNoHidden" name="prodSeqNo" value="SN-DEMO-2026001">
+                  <input type="hidden" id="asstMngNoHidden" name="asstMngNo" value="ASST-DEMO-0001">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="mypageUsrId">아이디<span class="required">*</span></label>
+                      <input type="text" id="mypageUsrId" name="usrId" value="demo@school.kr" readonly>
+                    </div>
+                    <div class="form-group">
+                      <label for="mypagePwdNo">비밀번호<span class="required">*</span></label>
+                      <div class="select-btn">
+                        <input type="password" id="mypagePwdNo" name="pwdNo" value="********" readonly>
+                        <button type="button" class="btn-gray btn-uniform" id="openPasswordChangeBtn">비밀번호 변경</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="mypageUsrNm">이름<span class="required">*</span></label>
+                      <input type="text" id="mypageUsrNm" name="usrNm" value="데모사용자" maxlength="30">
+                    </div>
+                    <div class="form-group">
+                      <label for="mypageEmlAddr">이메일<span class="required">*</span></label>
+                      <input type="email" id="mypageEmlAddr" name="emlAddr" value="demo@school.kr">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group" style="width:100%;">
+                      <label for="mypageHpNo">휴대폰번호<span class="required">*</span></label>
+                      <input type="text" id="mypageHpNo" name="hpNo" value="01000000000">
+                    </div>
+                    <div class="form-group" style="width:100%;">
+                      <label for="mypageOrgNm">학교명<span class="required">*</span></label>
+                      <div class="select-btn">
+                        <input type="text" id="mypageOrgNm" name="orgNm" class="input-school readonly" value="샘플초등학교" readonly>
+                        <input type="hidden" id="mypageOrgCd" name="orgCd" value="7010000">
+                        <input type="hidden" id="mypageCtpvEduCd" name="ctpvEduCd" value="11">
+                        <button type="button" class="btn-gray btn-uniform" id="openSchoolSearchBtn">학교검색</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group" style="width:100%;">
+                      <label>학년/반/번호<span class="required">*</span></label>
+                      <div class="grade-inputs">
+                        <input type="text" id="mypageGradeNo" name="gradeNo" placeholder="학년" value="3" maxlength="3">
+                        <input type="text" id="mypageClassNo" name="classNo" placeholder="반" value="2">
+                        <input type="text" id="mypageClassIdNo" name="classIdNo" placeholder="번호" value="15" maxlength="3">
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div id="tab-device" class="tab-content">
+                <form class="information-box" onsubmit="return false;">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>단말일련번호</label>
+                      <div class="select-btn">
+                        <input type="text" id="mypageDeviceProdSeqNo" value="SN-DEMO-2026001">
+                        <button type="button" class="btn-gray" id="searchDeviceBtn">단말 조회</button>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label>OS 구분</label>
+                      <input type="text" id="mypageDeviceOs" value="Android 14" readonly>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>모델 그룹</label>
+                      <input type="text" id="mypageDeviceMdlgrp" value="스마트교육 단말" readonly>
+                    </div>
+                    <div class="form-group">
+                      <label>제품명</label>
+                      <input type="text" id="mypageDeviceProdNm" value="데모 태블릿 A100" readonly>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>자산관리번호</label>
+                      <input type="text" id="mypageDeviceAsstMngNo" value="ASST-DEMO-0001" readonly>
+                    </div>
+                    <div class="form-group">
+                      <label>AS 진행 상태</label>
+                      <input type="text" id="mypageDeviceAsStatus" value="정상" readonly>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+        <button type="button" class="btn btn-primary edit-btn" id="confirmMypageBtn">수정</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="main-container" class="main-container main">
+  <div class="main-visual-container">
+    <div class="main-visual">
+      <video autoplay muted loop playsinline class="background-video">
+        <source src="assets/images/main_visual_bg.mp4" type="video/mp4">
+      </video>
+      <div class="video-gradient-overlay"></div>
+      <div class="main-visual-text">
+        <h1>스마트교육<br><span class="font-600">자산관리 솔루션</span></h1>
+        <form class="main-search-form" action="#" onsubmit="return false;">
+          <input type="text" placeholder="원하시는 정보를 입력해주세요.">
+          <button type="submit" class="main-search-btn"></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="main-info-box" id="docsMainInfoBox">
+      <div id="docsMainInfoGuest">
+        <div class="main-info-title">보유기기 제품 정보</div>
+        <div class="main-info-content login-required">
+          <div class="login-message">
+            <p>로그인 후 보유기기 제품 정보를 <br> 확인하실 수 있습니다.</p>
+            <a href="login.html" class="login-btn">로그인하기</a>
+          </div>
+        </div>
+      </div>
+      <div id="docsMainInfoUser" style="display:none" hidden>
+        <div class="main-info-title">
+          보유기기 제품 정보
+          <button type="button" class="main-info-more" title="마이페이지(정적 미리보기)"></button>
+        </div>
+        <div class="main-info-content">
+          <div>모델 그룹 <span id="modelGroup">스마트교육 단말</span></div>
+          <div>제품명 <span id="prodNm">데모 태블릿 A100</span></div>
+          <div>OS 구분 <span id="osType">Android 14</span></div>
+          <div>단말일련번호 <span id="ProdSeqNo">SN-DEMO-2026001</span></div>
+          <div>자산관리번호 <span id="AsstMngNo">ASST-DEMO-0001</span></div>
+          <div class="main-info-status" id="openDeviceTab">
+            <a href="#none">AS 진행 상태 <span id="mainAsstStatNm">정상</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-notice-section">
+    <div class="main-notice-title">
+      알림사항
+      <button type="button" class="main-notice-more" id="mainNoticeMoreBtn">전체보기</button>
+    </div>
+    <ul class="main-notice-list" id="mainNoticeList"></ul>
+  </div>
+
+  <div class="main-service-section">
+    <div class="main-notice-title">서비스 이용</div>
+      <div class="main-service-item-container">
+      <div class="main-service-item main-service-location" role="link" tabindex="0" onclick="if(window.clickSectionMnu)clickSectionMnu('/serviceCenter',false);" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(window.clickSectionMnu)clickSectionMnu('/serviceCenter',false);}">
+        <div class="main-service-title">서비스센터 위치</div>
+        <div class="main-service-desc">서비스센터의 위치정보를 알려드립니다.</div>
+        <img src="assets/images/location_ico.svg" alt="서비스센터 위치">
+      </div>
+      <div class="main-service-item main-service-solve" role="link" tabindex="0" onclick="if(window.clickSectionMnu)clickSectionMnu('/solution',false);" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(window.clickSectionMnu)clickSectionMnu('/solution',false);}">
+        <div class="main-service-title">쉬운 해결</div>
+        <div class="main-service-desc">검색을 통해 빠르게 문제를 해결해보세요.</div>
+        <img src="assets/images/question_ico.svg" alt="쉬운 해결">
+      </div>
+      <div class="main-service-item main-service-as" role="link" tabindex="0" onclick="if(window.clickSectionMnu)clickSectionMnu('asReservation',true);" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(window.clickSectionMnu)clickSectionMnu('asReservation',true);}">
+        <div class="main-service-title">AS 접수 예약</div>
+        <div class="main-service-desc">제품 AS 접수 예약을 쉽고 간편하게!</div>
+        <img src="assets/images/repair_ico.svg" alt="AS 접수 예약">
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="assets/images/logo_tgs.png" alt="TGService">
+      </div>
+      <div class="footer-links">
+        <a href="#" class="auth-link" id="terms1">이용약관</a>
+        <span>|</span>
+        <a href="#" class="auth-link" id="terms2">개인정보처리방침</a>
+        <span>|</span>
+        <a href="#">스마트단말 고객지원센터</a>
+      </div>
+    </div>
+    <div class="footer-copyright">Copyright©2025 TGS corp. All Rights Reserved.</div>
+    <div class="footer-bottom-logo">
+      <img src="assets/images/logo_tgs.png" alt="TGService">
+    </div>
+  </div>
+</footer>
+
+<div class="modal fade" id="TermsModal" tabindex="-1" aria-labelledby="TermsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title" id="TermsModalLabel">이용약관 (필수)</h5>
+          </div>
+          <div class="modal-body-contents"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">동의</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="PrivateModal" tabindex="-1" aria-labelledby="PrivateModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-body-title">
+            <h5 class="modal-title" id="PrivateModalLabel">개인정보 수집 이용 (필수)</h5>
+          </div>
+          <div class="modal-body-contents"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">동의</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/docs-school-modal.js"></script>
+<script src="assets/js/docs-static.js"></script>
+<script src="assets/js/docs-auth-mock.js"></script>
+<script src="assets/js/docs-load-partials.js"></script>
+<script src="assets/js/docs-mypage-modal.js"></script>
+<script>
+  window.userInfo = { ctpvEduCd: '11' };
+  (function ($) {
+    function esc(s) {
+      if (s == null || s === '') return '';
+      var d = document.createElement('div');
+      d.textContent = String(s);
+      return d.innerHTML;
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var noticeBtn = document.getElementById('mainNoticeMoreBtn');
+      if (noticeBtn) {
+        noticeBtn.addEventListener('click', function () {
+          if (window.clickSectionMnu) clickSectionMnu('/notice', false);
+        });
+      }
+      if (!$) return;
+      $.get('/notice/selectNoticList', {}, function (res) {
+        if (!res || res.status !== 'success' || !res.noticeList) return;
+        var ul = document.getElementById('mainNoticeList');
+        if (!ul) return;
+        ul.innerHTML = '';
+        res.noticeList.slice(0, 5).forEach(function (n) {
+          var href = 'notice/noticeView.html?notcSeq=' + encodeURIComponent(n.NOTC_SEQ) + '&ctpvEduCd=' + encodeURIComponent(n.CTPV_EDU_CD || '11');
+          ul.insertAdjacentHTML('beforeend',
+            '<li><span><a href="' + href + '">' + esc(n.NOTC_TITLE) + '</a></span> <span class="main-notice-date">' + esc(n.REG_YMD) + '</span></li>');
+        });
+      });
+    });
+  })(window.jQuery);
+</script>
+</body>
+</html>
